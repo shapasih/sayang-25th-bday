@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Happy 25th Birthday, Sayang ♡</title>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -38,8 +39,6 @@ body {
   align-items: center;
   padding: 25px;
   text-align: center;
-  position: relative;
-  overflow: hidden;
 }
 
 .cover-card {
@@ -134,12 +133,12 @@ button {
   font-style: italic;
 }
 
-/* PHOTO SLIDESHOW */
+/* CINEMATIC PHOTO MONTAGE */
 
 .slideshow {
   width: 100%;
   max-width: 540px;
-  height: 420px;
+  height: 440px;
   margin: 0 auto 20px;
   position: relative;
   overflow: hidden;
@@ -154,12 +153,22 @@ button {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1.5s ease;
+  transform: scale(1.08);
+  transition: opacity 1.6s ease;
 }
 
 .slide.active {
   opacity: 1;
-  animation: cinematicZoom 4.5s ease both;
+  animation: filmZoom 4.5s ease both;
+}
+
+@keyframes filmZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .photo-caption {
@@ -219,48 +228,49 @@ button {
   font-size: 12px;
 }
 
+/* FINAL SURPRISE */
+
 .surprise-button {
   display: block;
   margin: 45px auto 0;
-  padding: 13px 25px;
+  padding: 14px 28px;
   border: 1px solid var(--taupe);
   border-radius: 30px;
   background: transparent;
   color: var(--navy);
-  font-size: 12px;
-  letter-spacing: .5px;
+  font-size: 13px;
 }
 
 .surprise-button:hover {
   background: var(--champagne);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .surprise-message {
   display: none;
   margin: 25px auto 0;
-  max-width: 520px;
-  padding: 35px 25px;
+  max-width: 540px;
+  padding: 40px 25px;
   text-align: center;
   background: var(--navy);
   color: var(--ivory);
   border-radius: 4px;
-  animation: fadeIn 1.2s ease;
+  animation: fadeIn 1.5s ease;
 }
 
 .surprise-message h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 400;
   font-style: italic;
   color: var(--champagne);
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
 .surprise-message p {
   color: var(--taupe);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 footer {
@@ -273,18 +283,19 @@ footer {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes cinematicZoom {
-  from { transform: scale(1.06); }
-  to { transform: scale(1); }
 }
 
 @media(max-width: 600px) {
@@ -300,6 +311,7 @@ footer {
 <!-- PAGE 1: BIRTHDAY COVER -->
 
 <section id="cover">
+
   <div class="cover-card">
 
     <div class="small-label">
@@ -318,10 +330,11 @@ footer {
     </button>
 
   </div>
+
 </section>
 
 
-<!-- PAGE 2: PHOTOS AND LETTER -->
+<!-- PAGE 2: MEMORIES AND LETTER -->
 
 <section id="letter-page">
 
@@ -332,17 +345,18 @@ footer {
       <h2>Our little memories.</h2>
     </div>
 
-    <!-- PHOTO SLIDESHOW -->
+
+    <!-- PHOTO MONTAGE -->
 
     <div class="slideshow">
 
-      <img src="images/photo-1.jpg" class="slide active" alt="Memory 1">
+      <img src="photo-1.jpg" class="slide active" alt="Memory 1">
 
-      <img src="images/photo-2.jpg" class="slide" alt="Memory 2">
+      <img src="photo-2.jpg" class="slide" alt="Memory 2">
 
-      <img src="images/photo-3.jpg" class="slide" alt="Memory 3">
+      <img src="photo-3.jpg" class="slide" alt="Memory 3">
 
-      <img src="images/photo-4.jpg" class="slide" alt="Memory 4">
+      <img src="photo-4.jpg" class="slide" alt="Memory 4">
 
     </div>
 
@@ -358,11 +372,7 @@ footer {
       <h2>To my Sayang,</h2>
 
       <div class="letter-body">
-First of all, I'd like to say congratulations!
-You made it this far.
-
-[PASTE YOUR BIRTHDAY LETTER HERE]
-
+PASTE YOUR COMPLETE BIRTHDAY LETTER HERE.
       </div>
 
       <div class="signature">
@@ -375,30 +385,47 @@ You made it this far.
     <!-- MUSIC PLAYER -->
 
     <audio id="birthdayMusic" loop>
-      <source src="music/birthday-song.mp3" type="audio/mpeg">
+      <source src="birthday-song.mp3" type="audio/mpeg">
     </audio>
 
-    <button class="music-control" onclick="toggleMusic()" id="musicButton">
+    <button class="music-control"
+      onclick="toggleMusic()"
+      id="musicButton">
+
       ♫ &nbsp; Play music
+
     </button>
 
-    <footer>
-      Here's to another beautiful year of you. ♡
-    </footer>
 
-    <button class="surprise-button" onclick="showSurprise()">
+    <!-- FINAL BIRTHDAY SURPRISE -->
+
+    <button class="surprise-button"
+      onclick="showSurprise()">
+
       One last thing... ♡
+
     </button>
 
     <div class="surprise-message" id="surpriseMessage">
-      <h3>And one more thing...</h3>
+
+      <h3>Here's to many more birthdays with you.</h3>
+
       <p>
-        I hope this year brings you beautiful moments, new adventures,
-        and countless reasons to smile. I'm cheering for you, always. ♡
+        May this new chapter bring you beautiful moments,
+        new adventures, and countless reasons to smile.
+
+        I'm always cheering for you. ♡
       </p>
+
     </div>
 
+
+    <footer>
+      Made with love, just for you. ♡
+    </footer>
+
   </div>
+
 </section>
 
 
@@ -414,25 +441,27 @@ function openLetter() {
 
   window.scrollTo(0, 0);
 
-  // Start the photo slideshow when the second page opens
+  // Start the photo montage
   if (!slideshowStarted) {
     setInterval(showNextSlide, 4500);
     slideshowStarted = true;
   }
 
-  // Attempt to play music following the button click
+  // Try to start music after the Read me click
   const music = document.getElementById("birthdayMusic");
 
   music.play().then(() => {
-    document.getElementById("musicButton").innerHTML = "♫  Pause music";
+    document.getElementById("musicButton").innerHTML =
+      "♫  Pause music";
   }).catch(() => {
-    document.getElementById("musicButton").innerHTML = "♫  Play music";
+    document.getElementById("musicButton").innerHTML =
+      "♫  Play music";
   });
 
 }
 
 
-// PHOTO TRANSITIONS
+// PHOTO MONTAGE
 
 let currentSlide = 0;
 let slideshowStarted = false;
@@ -449,11 +478,13 @@ function showNextSlide() {
 
 }
 
+
 // MUSIC BUTTON
 
 function toggleMusic() {
 
   const music = document.getElementById("birthdayMusic");
+
   const button = document.getElementById("musicButton");
 
   if (music.paused) {
@@ -467,18 +498,27 @@ function toggleMusic() {
   } else {
 
     music.pause();
+
     button.innerHTML = "♫  Play music";
 
   }
 
 }
 
-// REVEAL THE FINAL BIRTHDAY SURPRISE
+
+// REVEAL THE FINAL SURPRISE
 
 function showSurprise() {
+
   const message = document.getElementById("surpriseMessage");
+
   message.style.display = "block";
-  message.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  message.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
 }
 
 </script>
