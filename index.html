@@ -133,35 +133,81 @@ button {
   font-style: italic;
 }
 
-/* CINEMATIC PHOTO MONTAGE */
 
-.slideshow {
-  width: 100%;
-  max-width: 540px;
-  height: 440px;
-  margin: 0 auto 20px;
-  position: relative;
-  overflow: hidden;
-  background: var(--champagne);
-  border-radius: 4px;
+/* SCROLLING PHOTO GALLERY */
+
+.memory-gallery {
+  max-width: 620px;
+  margin: 0 auto 65px;
+  padding: 30px 18px;
+  border: 1px solid var(--taupe);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
 }
 
-.slide {
-  position: absolute;
-  inset: 0;
+.memory-item {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   opacity: 0;
-  transform: scale(1.08);
-  transition: opacity 1.6s ease;
+  transition:
+    opacity 1.1s ease,
+    transform 1.1s cubic-bezier(.2,.7,.2,1);
 }
 
-.slide.active {
+.memory-item:nth-child(odd) {
+  align-items: flex-start;
+  transform: translateX(-55px);
+}
+
+.memory-item:nth-child(even) {
+  align-items: flex-end;
+  transform: translateX(55px);
+}
+
+.memory-item.visible {
   opacity: 1;
-  animation: filmZoom 4.5s ease both;
+  transform: translateX(0);
 }
 
+.memory-item img {
+  display: block;
+  width: 85%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 8px 25px rgba(17,34,80,.10);
+}
+
+.memory-caption {
+  width: 85%;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #8B8173;
+}
+
+.memory-item:nth-child(even) .memory-caption {
+  text-align: right;
+}
+
+@media(max-width: 600px) {
+  .memory-gallery {
+    padding: 20px 12px;
+    gap: 30px;
+  }
+
+  .memory-item img {
+    width: 90%;
+  }
+
+  .memory-caption {
+    width: 90%;
+  }
+}
 @keyframes filmZoom {
   from {
     transform: scale(1.08);
@@ -346,23 +392,42 @@ footer {
     </div>
 
 
-    <!-- PHOTO MONTAGE -->
 
-    <div class="slideshow">
+<!-- SCROLLING PHOTO GALLERY -->
 
-      <img src="photo-1.jpeg" class="slide active" alt="Memory 1">
+<div class="memory-gallery">
 
-      <img src="photo-2.jpeg" class="slide" alt="Memory 2">
+  <div class="memory-item">
+    <img src="photo-1.jpg" alt="Memory 1">
+    <p class="memory-caption">01 · A little or maybe first memories ♡</p>
+  </div>
 
-      <img src="photo-3.jpeg" class="slide" alt="Memory 3">
+  <div class="memory-item">
+    <img src="photo-2.jpg" alt="Memory 2">
+    <p class="memory-caption">02 · Two cutest thing on planet ♡</p>
+  </div>
 
-      <img src="photo-4.jpeg" class="slide" alt="Memory 4">
-      
-      <img src="photo-5.jpeg" class="slide" alt="Memory 5">
+  <div class="memory-item">
+    <img src="photo-3.jpg" alt="Memory 3">
+    <p class="memory-caption">03 · One to remember ♡</p>
+  </div>
 
-      <img src="photo-6.jpeg" class="slide" alt="Memory 6">
+  <div class="memory-item">
+    <img src="photo-4.jpg" alt="Memory 4">
+    <p class="memory-caption">04 · Proud of my hard-working boyfriend ♡</p>
+  </div>
 
-    </div>
+  <div class="memory-item">
+    <img src="photo-5.jpg" alt="Memory 5">
+    <p class="memory-caption">05 · Looking forward to see more of the excited you ♡</p>
+  </div>
+
+  <div class="memory-item">
+    <img src="photo-6.jpg" alt="Memory 6">
+    <p class="memory-caption">06 · Fun memory and many more to come ♡</p>
+  </div>
+
+</div>
 
     <p class="photo-caption">
       Every picture holds a little story ♡
@@ -461,12 +526,6 @@ function openLetter() {
 
   window.scrollTo(0, 0);
 
-  // Start the photo montage
-  if (!slideshowStarted) {
-    setInterval(showNextSlide, 4500);
-    slideshowStarted = true;
-  }
-
   // Try to start music after the Read me click
   const music = document.getElementById("birthdayMusic");
 
@@ -479,25 +538,6 @@ function openLetter() {
   });
 
 }
-
-
-// PHOTO MONTAGE
-
-let currentSlide = 0;
-let slideshowStarted = false;
-
-const slides = document.querySelectorAll(".slide");
-
-function showNextSlide() {
-
-  slides[currentSlide].classList.remove("active");
-
-  currentSlide = (currentSlide + 1) % slides.length;
-
-  slides[currentSlide].classList.add("active");
-
-}
-
 
 // MUSIC BUTTON
 
@@ -540,7 +580,36 @@ function showSurprise() {
   });
 
 }
+  
+// SCROLL-REVEAL PHOTO ANIMATION
 
+const memoryItems = document.querySelectorAll(".memory-item");
+
+const memoryObserver = new IntersectionObserver(
+  (entries) => {
+
+    entries.forEach((entry) => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        memoryObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+  {
+    threshold: 0.15
+  }
+);
+
+memoryItems.forEach((item) => {
+  memoryObserver.observe(item);
+});
+  
 </script>
 
 </body>
