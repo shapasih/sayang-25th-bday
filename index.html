@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 25th Birthday, Sayang ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #112250;
+  --taupe: #BEB7A7;
+  --champagne: #E7E2CE;
+  --ivory: #F5F4F0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ivory);
+  color: var(--navy);
+}
+
+/* FIRST PAGE */
+
+#cover {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-card {
+  width: min(100%, 480px);
+  border: 1px solid rgba(231,226,206,.35);
+  padding: 65px 25px;
+  border-radius: 3px;
+  animation: appear 1.2s ease;
+}
+
+.small-label {
+  color: var(--taupe);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 35px;
+}
+
+.cover-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  color: var(--ivory);
+  font-size: clamp(35px, 8vw, 52px);
+  line-height: 1.3;
+}
+
+.cover-card h1 span {
+  display: block;
+  font-style: italic;
+  color: var(--champagne);
+}
+
+.cover-card p {
+  color: var(--taupe);
+  margin-top: 25px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.read-button {
+  margin-top: 40px;
+  background: var(--champagne);
+  color: var(--navy);
+  border: none;
+  padding: 14px 35px;
+  border-radius: 30px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.read-button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+/* SECOND PAGE */
+
+#letter-page {
+  display: none;
+  min-height: 100vh;
+  background: var(--ivory);
+  padding: 55px 20px 70px;
+  animation: fadeIn 1.2s ease;
+}
+
+.content {
+  max-width: 720px;
+  margin: auto;
+}
+
+.page-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.page-heading p {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #8B8173;
+  margin-bottom: 15px;
+}
+
+.page-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 7vw, 42px);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* PHOTO SLIDESHOW */
+
+.slideshow {
+  width: 100%;
+  max-width: 540px;
+  height: 420px;
+  margin: 0 auto 20px;
+  position: relative;
+  overflow: hidden;
+  background: var(--champagne);
+  border-radius: 4px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  animation: cinematicZoom 4.5s ease both;
+}
+
+.photo-caption {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #8B8173;
+  margin: 20px 0 55px;
+}
+
+/* BIRTHDAY LETTER */
+
+.letter {
+  background: white;
+  padding: clamp(25px, 7vw, 55px);
+  border: 1px solid #E6E0D5;
+  border-radius: 4px;
+  box-shadow: 0 10px 35px rgba(17,34,80,.05);
+}
+
+.letter h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 30px;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.letter-body {
+  font-size: 14px;
+  line-height: 2;
+  color: #434B60;
+  white-space: pre-line;
+}
+
+.signature {
+  margin-top: 35px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+}
+
+/* MUSIC */
+
+.music-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 30px auto;
+  background: var(--navy);
+  color: var(--champagne);
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.surprise-button {
+  display: block;
+  margin: 45px auto 0;
+  padding: 13px 25px;
+  border: 1px solid var(--taupe);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+.surprise-button:hover {
+  background: var(--champagne);
+  transform: translateY(-2px);
+}
+
+.surprise-message {
+  display: none;
+  margin: 25px auto 0;
+  max-width: 520px;
+  padding: 35px 25px;
+  text-align: center;
+  background: var(--navy);
+  color: var(--ivory);
+  border-radius: 4px;
+  animation: fadeIn 1.2s ease;
+}
+
+.surprise-message h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--champagne);
+  margin-bottom: 12px;
+}
+
+.surprise-message p {
+  color: var(--taupe);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #8B8173;
+  font-size: 15px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cinematicZoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+@media(max-width: 600px) {
+  .slideshow {
+    height: 350px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: BIRTHDAY COVER -->
+
+<section id="cover">
+  <div class="cover-card">
+
+    <div class="small-label">
+      A LITTLE SOMETHING FOR YOU
+    </div>
+
+    <h1>
+      Happy 25th
+      <span>Birthday Sayang</span>
+    </h1>
+
+    <p>A little corner of the internet, just for you.</p>
+
+    <button class="read-button" onclick="openLetter()">
+      Read me &nbsp; →
+    </button>
+
+  </div>
+</section>
+
+
+<!-- PAGE 2: PHOTOS AND LETTER -->
+
+<section id="letter-page">
+
+  <div class="content">
+
+    <div class="page-heading">
+      <p>25 YEARS OF YOU</p>
+      <h2>Our little memories.</h2>
+    </div>
+
+    <!-- PHOTO SLIDESHOW -->
+
+    <div class="slideshow">
+
+      <img src="images/photo-1.jpg" class="slide active" alt="Memory 1">
+
+      <img src="images/photo-2.jpg" class="slide" alt="Memory 2">
+
+      <img src="images/photo-3.jpg" class="slide" alt="Memory 3">
+
+      <img src="images/photo-4.jpg" class="slide" alt="Memory 4">
+
+    </div>
+
+    <p class="photo-caption">
+      Every picture holds a little story ♡
+    </p>
+
+
+    <!-- BIRTHDAY LETTER -->
+
+    <article class="letter">
+
+      <h2>To my Sayang,</h2>
+
+      <div class="letter-body">
+First of all, I'd like to say congratulations!
+You made it this far.
+
+[PASTE YOUR BIRTHDAY LETTER HERE]
+
+      </div>
+
+      <div class="signature">
+        With love, ♡
+      </div>
+
+    </article>
+
+
+    <!-- MUSIC PLAYER -->
+
+    <audio id="birthdayMusic" loop>
+      <source src="music/birthday-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-control" onclick="toggleMusic()" id="musicButton">
+      ♫ &nbsp; Play music
+    </button>
+
+    <footer>
+      Here's to another beautiful year of you. ♡
+    </footer>
+
+    <button class="surprise-button" onclick="showSurprise()">
+      One last thing... ♡
+    </button>
+
+    <div class="surprise-message" id="surpriseMessage">
+      <h3>And one more thing...</h3>
+      <p>
+        I hope this year brings you beautiful moments, new adventures,
+        and countless reasons to smile. I'm cheering for you, always. ♡
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+
+// OPEN THE SECOND PAGE
+
+function openLetter() {
+
+  document.getElementById("cover").style.display = "none";
+
+  document.getElementById("letter-page").style.display = "block";
+
+  window.scrollTo(0, 0);
+
+  // Start the photo slideshow when the second page opens
+  if (!slideshowStarted) {
+    setInterval(showNextSlide, 4500);
+    slideshowStarted = true;
+  }
+
+  // Attempt to play music following the button click
+  const music = document.getElementById("birthdayMusic");
+
+  music.play().then(() => {
+    document.getElementById("musicButton").innerHTML = "♫  Pause music";
+  }).catch(() => {
+    document.getElementById("musicButton").innerHTML = "♫  Play music";
+  });
+
+}
+
+
+// PHOTO TRANSITIONS
+
+let currentSlide = 0;
+let slideshowStarted = false;
+
+const slides = document.querySelectorAll(".slide");
+
+function showNextSlide() {
+
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide = (currentSlide + 1) % slides.length;
+
+  slides[currentSlide].classList.add("active");
+
+}
+
+// MUSIC BUTTON
+
+function toggleMusic() {
+
+  const music = document.getElementById("birthdayMusic");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      button.innerHTML = "♫  Pause music";
+    }).catch(() => {
+      button.innerHTML = "Music unavailable";
+    });
+
+  } else {
+
+    music.pause();
+    button.innerHTML = "♫  Play music";
+
+  }
+
+}
+
+// REVEAL THE FINAL BIRTHDAY SURPRISE
+
+function showSurprise() {
+  const message = document.getElementById("surpriseMessage");
+  message.style.display = "block";
+  message.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+</script>
+
+</body>
+</html>
